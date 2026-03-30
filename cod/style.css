@@ -1,0 +1,20 @@
+        :root { --primary: #2c3e50; --secondary: #3498db; --success: #27ae60; --danger: #e74c3c; --light: #f8f9fa; }
+        body { font-family: 'Cairo', sans-serif; background-color: #eef2f3; color: #333; }
+        
+        /* Header & Nav */
+        .main-header { background: var(--primary); color: white; padding: 20px; border-bottom: 4px solid var(--secondary); margin-bottom: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .nav-pills .nav-link { color: var(--primary); background: white; margin: 0 5px; border-radius: 10px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .nav-pills .nav-link.active { background: var(--secondary); color: white; }
+
+        /* Cards & Tables */
+        .card { border: none; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .stat-card { padding: 20px; border-radius: 15px; color: white; text-align: center; transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .table { background: white; border-radius: 10px; overflow: hidden; }
+        .table thead { background: var(--primary); color: white; }
+
+        /* Signature HR */
+        .hr-signature { border: 0; height: 1px; background-image: linear-gradient(to right, transparent, var(--secondary), transparent); margin: 60px 0 30px; text-align: center; overflow: visible; }
+        .hr-signature::after { content: "المهندس ابراهيم محمد"; position: relative; top: -15px; background: #eef2f3; padding: 0 20px; color: var(--primary); font-weight: 700; font-size: 1.2rem; border: 1px solid var(--secondary); border-radius: 50px; }
+
+        .btn-custom { border-radius: 8px; font-weight: 600; padding: 8px 20px; }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سيستم المهندس إبراهيم محمد</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cod/style.css">
+</head>
+<body>
+
+<header class="main-header text-center">
+    <h3 class="fw-bold m-0">نظام إدارة الكورسات والمالية 🖥️</h3>
+    <small id="clock"></small>
+</header>
+
+<div class="container">
+    <ul class="nav nav-pills nav-justified mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#students">👥 الطلاب</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#attendance">📝 الغياب</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#finance">💰 الحسابات</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#expenses">💸 المصروفات</button></li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="students">
+            <div class="card p-4">
+                <h5 class="mb-3">تسجيل طالب جديد</h5>
+                <form id="studentForm" class="row g-2">
+                    <div class="col-md-3"><input type="text" id="stdName" class="form-control" placeholder="اسم الطالب" required></div>
+                    <div class="col-md-3">
+                        <input list="courses" id="stdCourse" class="form-control" placeholder="نوع الكورس (اكتب أو اختر)">
+                        <datalist id="courses">
+                            <option value="أوفيس"> <option value="حاسب آلي"> <option value="تجارة"> <option value="نظم ومعلومات">
+                        </datalist>
+                    </div>
+                    <div class="col-md-3"><input type="text" id="stdGroup" class="form-control" placeholder="المجموعة"></div>
+                    <div class="col-md-3"><button class="btn btn-primary w-100 btn-custom">حفظ الطالب</button></div>
+                </form>
+                <div class="table-responsive mt-4">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>الاسم</th><th>الكورس</th><th>المجموعة</th><th>التاريخ</th><th>حذف</th></tr></thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="attendance">
+            <div class="card p-4">
+                <h5>حضور اليوم: <span class="text-secondary" id="todayDate"></span></h5>
+                <div id="attendanceList" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="finance">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="stat-card bg-success"><h6>إجمالي الدخل</h6><h2 id="sumIncome">0</h2></div></div>
+                <div class="col-md-4"><div class="stat-card bg-danger"><h6>إجمالي المصروفات</h6><h2 id="sumExp">0</h2></div></div>
+                <div class="col-md-4"><div class="stat-card bg-primary"><h6>الصافي الآن</h6><h2 id="netBalance">0</h2></div></div>
+            </div>
+            <div class="card p-4">
+                <h6>تحصيل الرسوم من الطلاب</h6>
+                <div id="paymentList"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="expenses">
+            <div class="card p-4">
+                <h5>تسجيل بند مصروف (خارج الطالب)</h5>
+                <form id="expForm" class="row g-2">
+                    <div class="col-md-6"><input type="text" id="expDetail" class="form-control" placeholder="إيجار، ورق، صيانة..." required></div>
+                    <div class="col-md-4"><input type="number" id="expAmount" class="form-control" placeholder="المبلغ" required></div>
+                    <div class="col-md-2"><button class="btn btn-danger w-100 btn-custom">إضافة</button></div>
+                </form>
+                <div class="table-responsive mt-4">
+                    <table class="table table-sm">
+                        <thead><tr><th>البند</th><th>المبلغ</th></tr></thead>
+                        <tbody id="expenseTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="hr-signature">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="cod/node.js"></script>
+</body>
+</html>
